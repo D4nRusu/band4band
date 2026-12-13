@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ActivityIndicator, Button, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Button, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ErrorMessage } from '@/components/error-message';
@@ -83,14 +83,22 @@ function PositionSection({
       <ThemedText type="subtitle">{title}</ThemedText>
       <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
         {positions.map((position, index) => (
-          <View
+          <Pressable
             key={position.groupID}
-            style={[styles.row, index > 0 && { borderTopColor: theme.backgroundSelected, borderTopWidth: 1 }]}>
+            accessibilityRole="link"
+            accessibilityLabel={`Open group ${position.groupName}`}
+            onPress={() => router.push({ pathname: '/groups/[groupID]', params: { groupID: position.groupID } })}
+            style={({ pressed }) => [
+              styles.row,
+              index > 0 && { borderTopColor: theme.backgroundSelected, borderTopWidth: 1 },
+              pressed && styles.pressed,
+            ]}>
             <ThemedText style={styles.groupName}>{position.groupName}</ThemedText>
             <ThemedText type="smallBold" style={{ color }}>
               {formatExpenseAmount(Math.abs(position.netAmountMinor), position.currency)}
             </ThemedText>
-          </View>
+            <ThemedText style={[styles.chevron, { color: theme.textSecondary }]}>›</ThemedText>
+          </Pressable>
         ))}
       </View>
     </View>
@@ -109,4 +117,6 @@ const styles = StyleSheet.create({
   card: { borderRadius: 16, overflow: 'hidden', paddingHorizontal: 16 },
   row: { minHeight: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
   groupName: { flex: 1 },
+  chevron: { fontSize: 26, lineHeight: 28 },
+  pressed: { opacity: 0.65 },
 });
