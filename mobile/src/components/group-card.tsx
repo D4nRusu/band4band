@@ -34,17 +34,22 @@ export function GroupCard({ group, disabled, onOpen }: GroupCardProps) {
       />
 
       <View style={styles.details}>
-        <ThemedText type="subtitle" style={styles.name} numberOfLines={2}>{group.name}</ThemedText>
-        <ThemedText style={styles.details} numberOfLines={2}>You are settled up in this group!</ThemedText>
+        <ThemedText type="smallBold" style={styles.name} numberOfLines={2}>{group.name}</ThemedText>
+        <ThemedText type="small" themeColor="textSecondary" numberOfLines={2}>
+          {group.description || 'Shared expenses'}
+        </ThemedText>
       </View>
+
+      <ThemedText style={[styles.chevron, { color: theme.textSecondary }]}>›</ThemedText>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 16, overflow: 'hidden' },
-  image: { width: '100%', aspectRatio: 2.5, backgroundColor: '#24434d' },
-  details: { padding: 20, gap: 8 },
-  name: { fontSize: 22, lineHeight: 28 },
+  card: { minHeight: 92, borderRadius: 18, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', padding: 12, gap: 14 },
+  image: { width: 68, height: 68, borderRadius: 14, backgroundColor: '#24434d' },
+  details: { flex: 1, gap: 4 },
+  name: { fontSize: 17, lineHeight: 23 },
+  chevron: { fontSize: 30, lineHeight: 32, paddingHorizontal: 4 },
   pressed: { opacity: 0.8 },
 });
