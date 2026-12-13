@@ -1,8 +1,9 @@
 import { GoogleSigninButton } from '@react-native-google-signin/google-signin';
-import { ActivityIndicator, Button, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProfileDetails } from '@/components/profile-details';
+import { ErrorMessage } from '@/components/error-message';
 import { ThemedText } from '@/components/themed-text';
 import { UsernameForm } from '@/components/username-form';
 import { BottomTabInset } from '@/constants/theme';
@@ -28,9 +29,14 @@ export default function AuthScreen() {
         )}
 
         {!initializing && !user && (
-          <View style={styles.signedOut}>
+          <View style={[styles.signedOut, { backgroundColor: theme.backgroundElement }]}>
+            <View style={[styles.brandMark, { backgroundColor: theme.chartBar }]}>
+              <ThemedText type="subtitle" style={styles.brandInitial}>B</ThemedText>
+            </View>
             <ThemedText type="subtitle">Welcome to Band4band</ThemedText>
-            <ThemedText themeColor="textSecondary">Sign in to manage shared expenses with your groups.</ThemedText>
+            <ThemedText themeColor="textSecondary" style={styles.signedOutCopy}>
+              Sign in to manage shared expenses with your groups.
+            </ThemedText>
             <GoogleSigninButton disabled={working} onPress={login} style={styles.googleButton} />
           </View>
         )}
@@ -39,7 +45,7 @@ export default function AuthScreen() {
           <AuthenticatedProfile key={user.uid} user={user} authWorking={working} onSignOut={logout} />
         )}
 
-        {error && <ThemedText accessibilityRole="alert">{error}</ThemedText>}
+        {error && <ErrorMessage message={error} />}
       </ScrollView>
     </SafeAreaView>
   );
@@ -75,8 +81,22 @@ function AuthenticatedProfile({ user, authWorking, onSignOut }: AuthenticatedPro
         />
       )}
 
-      <Button title="Sign out" disabled={authWorking || saving} onPress={onSignOut} color={theme.error} />
-      {error && <ThemedText accessibilityRole="alert">{error}</ThemedText>}
+      <View style={styles.accountSection}>
+        <ThemedText type="smallBold" themeColor="textSecondary" style={styles.sectionLabel}>ACCOUNT</ThemedText>
+        <Pressable
+          accessibilityRole="button"
+          disabled={authWorking || saving}
+          onPress={() => void onSignOut()}
+          style={({ pressed }) => [
+            styles.signOutButton,
+            { backgroundColor: theme.errorBackground, borderColor: theme.errorBorder },
+            pressed && styles.pressed,
+            (authWorking || saving) && styles.disabled,
+          ]}>
+          <ThemedText type="smallBold" style={{ color: theme.error }}>Sign out</ThemedText>
+        </Pressable>
+      </View>
+      {error && <ErrorMessage message={error} />}
     </View>
   );
 }
@@ -85,7 +105,15 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   container: { flexGrow: 1, padding: 24, paddingBottom: BottomTabInset + 24, gap: 32 },
   heading: { gap: 6 },
-  signedOut: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 },
-  profileContent: { alignItems: 'center', gap: 24 },
+  signedOut: { flex: 1, justifyContent: 'center', alignItems: 'center', borderRadius: 24, padding: 28, gap: 16 },
+  signedOutCopy: { textAlign: 'center' },
+  brandMark: { width: 72, height: 72, borderRadius: 22, justifyContent: 'center', alignItems: 'center', marginBottom: 8 },
+  brandInitial: { color: '#ffffff' },
+  profileContent: { gap: 24 },
+  accountSection: { width: '100%', gap: 8 },
+  sectionLabel: { paddingHorizontal: 4, letterSpacing: 0.8 },
+  signOutButton: { width: '100%', minHeight: 52, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.72 },
+  disabled: { opacity: 0.5 },
   googleButton: { width: 220, height: 48 },
 });
