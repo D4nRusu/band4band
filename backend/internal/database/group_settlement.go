@@ -158,6 +158,37 @@ func (s *GroupStore) MemberBalances(ctx context.Context, uid, groupID string) ([
 	return balances, nil
 }
 
+func (s *GroupStore) DebtPositions(ctx context.Context, uid string) ([]models.GroupDebtPosition, error) {
+	groups, err := s.ListForUser(ctx, uid)
+	if err != nil {
+		return nil, err
+	}
+
+	positions := make([]models.GroupDebtPosition, 0, len(groups))
+	for _, group := range groups {
+		balances, err := s.MemberBalances(ctx, uid, group.ID)
+		if err != nil {
+			return nil, err
+		}
+
+		for _, balance := range balances {
+			if balance.UID != uid || balance.NetAmountMinor == 0 {
+				continue
+			}
+
+			positions = append(positions, models.GroupDebtPosition{
+				GroupID:        group.ID,
+				GroupName:      group.Name,
+				Currency:       group.Currency,
+				NetAmountMinor: balance.NetAmountMinor,
+			})
+			break
+		}
+	}
+
+	return positions, nil
+}
+
 func (s *GroupStore) UserOwedSummary(ctx context.Context, uid, groupID, userUID string) (models.UserOwedSummary, error) {
 	if !validDocumentID(groupID) {
 		return models.UserOwedSummary{}, models.ErrInvalidGroupID

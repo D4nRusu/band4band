@@ -15,6 +15,26 @@ type settleUpInput struct {
 	AmountMinor int64  `json:"amountMinor"`
 }
 
+func (h groupHandler) debtPositions(w http.ResponseWriter, r *http.Request) {
+	uid, ok := UIDFromContext(r.Context())
+	if !ok {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	positions, err := h.groups.DebtPositions(r.Context(), uid)
+	if err != nil {
+		writeGroupError(w, err)
+		return
+	}
+
+	if positions == nil {
+		positions = []models.GroupDebtPosition{}
+	}
+
+	writeGroupJSON(w, http.StatusOK, positions)
+}
+
 func (h groupHandler) expenses(w http.ResponseWriter, r *http.Request) {
 	uid, ok := UIDFromContext(r.Context())
 	if !ok {

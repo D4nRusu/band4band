@@ -22,7 +22,7 @@ export default function GroupStatsScreen() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: theme.background }]}>
       {initializing && <ActivityIndicator accessibilityLabel="Restoring session" />}
-      {!initializing && !user && <ThemedText>Sign in from Home to view group statistics.</ThemedText>}
+      {!initializing && !user && <ThemedText>Sign in from Profile to view group statistics.</ThemedText>}
       {user && !validID && <ThemedText accessibilityRole="alert">This group link is invalid.</ThemedText>}
       {user && validID && <GroupStats key={`${user.uid}:${groupID}`} user={user} groupID={groupID} />}
     </SafeAreaView>

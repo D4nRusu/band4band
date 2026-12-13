@@ -43,7 +43,7 @@ export function ExpenseDetailsModal({ user, expense, onClose, onDeleted }: Expen
   return (
     <Modal transparent animationType="fade" onRequestClose={close}>
       <View style={styles.overlay}>
-        <View style={[styles.dialog, { backgroundColor: theme.background }]} accessibilityViewIsModal>
+        <View style={[styles.dialog, { backgroundColor: theme.modalBackground }]} accessibilityViewIsModal>
           <View style={styles.header}>
             <Pressable onPress={close} disabled={deleting} accessibilityRole="button"
               accessibilityLabel="Back to expenses" style={styles.iconButton}>

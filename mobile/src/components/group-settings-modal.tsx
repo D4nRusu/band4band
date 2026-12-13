@@ -40,7 +40,7 @@ export function GroupSettingsModal({ user, group, onClose, onEdit, onCategories 
   return (
     <Modal transparent animationType="fade" onRequestClose={close}>
       <View style={styles.overlay}>
-        <View style={[styles.dialog, { backgroundColor: theme.background }]} accessibilityViewIsModal>
+        <View style={[styles.dialog, { backgroundColor: theme.modalBackground }]} accessibilityViewIsModal>
           <View style={styles.header}>
             <Pressable onPress={close} disabled={working} accessibilityRole="button"
               accessibilityLabel="Back to group" accessibilityState={{ disabled: working }}
