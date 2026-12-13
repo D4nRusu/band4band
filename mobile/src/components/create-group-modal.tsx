@@ -54,7 +54,7 @@ export function CreateGroupModal({ creating, error, onCreate, onClose }: CreateG
   return (
     <Modal transparent animationType="fade" onRequestClose={close}>
       <KeyboardAvoidingView style={styles.overlay} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={[styles.dialog, { backgroundColor: theme.background }]} accessibilityViewIsModal>
+        <View style={[styles.dialog, { backgroundColor: theme.modalBackground }]} accessibilityViewIsModal>
           <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
             <View style={styles.header}>
               <View style={[styles.headerIcon, { backgroundColor: theme.chartBar }]}>

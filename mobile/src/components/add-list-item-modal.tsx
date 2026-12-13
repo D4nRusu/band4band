@@ -78,7 +78,7 @@ export function AddListItemModal({ currentUID, members, initialText, saving, err
   return (
     <Modal transparent animationType="fade" onRequestClose={close}>
       <KeyboardAvoidingView style={styles.overlay} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={[styles.dialog, { backgroundColor: theme.background }]} accessibilityViewIsModal>
+        <View style={[styles.dialog, { backgroundColor: theme.modalBackground }]} accessibilityViewIsModal>
           <View style={styles.header}>
             <Pressable onPress={close} disabled={saving} accessibilityRole="button" accessibilityLabel="Cancel adding item" style={styles.back}>
               <SymbolView name={{ ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' }} size={24} tintColor={theme.text} />

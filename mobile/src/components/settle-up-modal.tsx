@@ -137,7 +137,7 @@ export function SettleUpModal({
   return (
     <Modal transparent animationType="fade" onRequestClose={close}>
       <KeyboardAvoidingView style={styles.overlay} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={[styles.dialog, { backgroundColor: theme.background }]} accessibilityViewIsModal>
+        <View style={[styles.dialog, { backgroundColor: theme.modalBackground }]} accessibilityViewIsModal>
           <View style={styles.header}>
             <Pressable
               onPress={close}

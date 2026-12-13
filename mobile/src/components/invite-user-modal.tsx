@@ -73,7 +73,7 @@ export function InviteUserModal({ user, group, onClose }: InviteUserModalProps) 
   return (
     <Modal transparent animationType="fade" onRequestClose={close}>
       <View style={styles.overlay}>
-        <View style={[styles.dialog, { backgroundColor: theme.background }]} accessibilityViewIsModal>
+        <View style={[styles.dialog, { backgroundColor: theme.modalBackground }]} accessibilityViewIsModal>
           <ThemedText type="subtitle">Invite to {group.name}</ThemedText>
 
           {sent ? (
