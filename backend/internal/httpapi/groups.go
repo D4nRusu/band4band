@@ -10,6 +10,7 @@ import (
 )
 
 type GroupStore interface {
+	DebtPositions(context.Context, string) ([]models.GroupDebtPosition, error)
 	SettleUp(context.Context, string, string, string, string, int64) error
 	Settlements(context.Context, string, string) ([]models.Settlement, error)
 	MemberBalances(context.Context, string, string) ([]models.MemberBalance, error)

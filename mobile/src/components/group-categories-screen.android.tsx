@@ -33,7 +33,7 @@ export default function GroupCategoriesScreen() {
       </View>
 
       {initializing && <ActivityIndicator accessibilityLabel="Restoring session" />}
-      {!initializing && !user && <ThemedText>Sign in from Home to view categories.</ThemedText>}
+      {!initializing && !user && <ThemedText>Sign in from Profile to view categories.</ThemedText>}
       {user && !validID && <ThemedText accessibilityRole="alert">This group link is invalid.</ThemedText>}
       {user && validID && <CategoryList key={`${user.uid}:${groupID}`} user={user} groupID={groupID} />}
     </SafeAreaView>

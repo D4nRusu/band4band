@@ -13,7 +13,7 @@ export function ProfileDetails({ profile }: { profile: UserProfile }) {
   const initial = (profile.name || profile.username || '?').slice(0, 1).toUpperCase();
 
   return (
-    <>
+    <View style={styles.container}>
       {showPhoto ? (
         <Image
           source={{ uri: profile.photoURL }}
@@ -31,15 +31,17 @@ export function ProfileDetails({ profile }: { profile: UserProfile }) {
       )}
 
       <ThemedText type="subtitle">{displayName}</ThemedText>
+      {profile.profileComplete && <ThemedText selectable themeColor="textSecondary">@{profile.username}</ThemedText>}
       <ThemedText selectable>{profile.email || 'No email available'}</ThemedText>
-      {profile.profileComplete && <ThemedText selectable>@{profile.username}</ThemedText>}
-      <ThemedText type="small">Joined {new Date(profile.createdAt).toLocaleDateString()}</ThemedText>
-      <ThemedText selectable type="small">UID: {profile.uid}</ThemedText>
-    </>
+      <ThemedText type="small" themeColor="textSecondary">
+        Member since {new Date(profile.createdAt).toLocaleDateString()}
+      </ThemedText>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: { alignItems: 'center', gap: 8 },
   avatar: { width: 80, height: 80, borderRadius: 40 },
   defaultAvatar: { justifyContent: 'center', alignItems: 'center' },
 });

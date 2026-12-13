@@ -21,7 +21,7 @@ export default function GroupListsScreen() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: theme.background }]}>
       {initializing && <ActivityIndicator accessibilityLabel="Restoring session" />}
-      {!initializing && !user && <ThemedText>Sign in from Home to view group lists.</ThemedText>}
+      {!initializing && !user && <ThemedText>Sign in from Profile to view group lists.</ThemedText>}
       {user && !validID && <ThemedText accessibilityRole="alert">This group link is invalid.</ThemedText>}
       {user && validID && <Lists key={`${user.uid}:${groupID}`} user={user} groupID={groupID} />}
     </SafeAreaView>

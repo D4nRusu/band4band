@@ -40,7 +40,7 @@ export default function GroupDetailsScreen() {
 
       {!initializing && !user && (
         <View style={styles.feedback}>
-          <ThemedText>Sign in from Home to view this group.</ThemedText>
+          <ThemedText>Sign in from Profile to view this group.</ThemedText>
           <Button title="Back to groups" onPress={backToGroups} />
         </View>
       )}

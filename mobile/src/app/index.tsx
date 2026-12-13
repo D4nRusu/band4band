@@ -1,1 +1,1 @@
-export { default } from '@/components/auth-screen';
+export { default } from '@/components/home-screen';

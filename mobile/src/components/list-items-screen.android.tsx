@@ -24,7 +24,7 @@ export default function ListItemsScreen() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: theme.background }]}>
       {initializing && <ActivityIndicator accessibilityLabel="Restoring session" />}
-      {!initializing && !user && <ThemedText>Sign in from Home to view this list.</ThemedText>}
+      {!initializing && !user && <ThemedText>Sign in from Profile to view this list.</ThemedText>}
       {user && !validIDs && <ThemedText accessibilityRole="alert">This list link is invalid.</ThemedText>}
       {user && validIDs && (
         <Items key={`${user.uid}:${groupID}:${listID}`} user={user} groupID={groupID} listID={listID} name={name ?? 'List'} />

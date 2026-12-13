@@ -23,7 +23,7 @@ export default function GroupsScreen() {
       <ThemedText type="title" accessibilityRole="header">Groups</ThemedText>
 
       {initializing && <ActivityIndicator accessibilityLabel="Restoring session" />}
-      {!initializing && !user && <ThemedText>Sign in from Home to see your groups.</ThemedText>}
+      {!initializing && !user && <ThemedText>Sign in from Profile to see your groups.</ThemedText>}
       {user && <UserGroups key={user.uid} user={user} />}
     </SafeAreaView>
   );

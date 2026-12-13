@@ -25,7 +25,7 @@ export default function GroupPeopleScreen() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: theme.background }]}>
       {initializing && <ActivityIndicator accessibilityLabel="Restoring session" />}
-      {!initializing && !user && <ThemedText>Sign in from Home to view group people.</ThemedText>}
+      {!initializing && !user && <ThemedText>Sign in from Profile to view group people.</ThemedText>}
       {user && !validID && <ThemedText accessibilityRole="alert">This group link is invalid.</ThemedText>}
       {user && validID && <PeopleList key={`${user.uid}:${groupID}`} user={user} groupID={groupID} />}
     </SafeAreaView>

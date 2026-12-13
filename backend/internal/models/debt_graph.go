@@ -46,6 +46,15 @@ type MemberBalance struct {
 	NetAmountMinor int64  `json:"netAmountMinor"`
 }
 
+// GroupDebtPosition is one user's net position in a group. A positive amount
+// means the user is owed money; a negative amount means the user owes money.
+type GroupDebtPosition struct {
+	GroupID        string `json:"groupID"`
+	GroupName      string `json:"groupName"`
+	Currency       string `json:"currency"`
+	NetAmountMinor int64  `json:"netAmountMinor"`
+}
+
 type UserReceivableDebt struct {
 	FromUID     string `json:"fromUID"`
 	AmountMinor int64  `json:"amountMinor"`

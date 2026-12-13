@@ -15,6 +15,7 @@ import (
 )
 
 type groupStoreStub struct {
+	debtPositions  func(context.Context, string) ([]models.GroupDebtPosition, error)
 	settleUp       func(context.Context, string, string, string, string, int64) error
 	settlements    func(context.Context, string, string) ([]models.Settlement, error)
 	balances       func(context.Context, string, string) ([]models.MemberBalance, error)
@@ -41,6 +42,13 @@ type groupStoreStub struct {
 	remove         func(context.Context, string, string) error
 	list           func(context.Context, string) ([]models.Group, error)
 	create         func(context.Context, string, models.GroupInput) (models.Group, error)
+}
+
+func (s groupStoreStub) DebtPositions(ctx context.Context, uid string) ([]models.GroupDebtPosition, error) {
+	if s.debtPositions == nil {
+		return nil, nil
+	}
+	return s.debtPositions(ctx, uid)
 }
 
 func (s groupStoreStub) ListForUser(ctx context.Context, uid string) ([]models.Group, error) {
