@@ -45,6 +45,21 @@
           "photosPermission": "Allow Band4band to select receipt photos.",
           "microphonePermission": false
         }
+      ],
+      "expo-notifications",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Band4band to photograph receipts and scan group invitations.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Band4band to attach your location to an expense."
+        }
       ]
     ],
     "experiments": {

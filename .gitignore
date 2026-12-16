@@ -22,7 +22,5 @@ secrets.*
 .DS_Store
 .vscode/
 
-# Agent
-AGENTS.md
 
 poza.jpg
